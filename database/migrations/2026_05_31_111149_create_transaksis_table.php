@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('transaksis', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
             $table->foreignId('pelanggan_id')->constrained('pelanggans')->onDelete('cascade');
             
             $table->date('tgl_masuk');

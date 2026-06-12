@@ -1,33 +1,50 @@
 @extends('layout.index')
 
 @section('content')
-    <div class="container">
-        <h1>Tambah Pelanggan</h1>
-        @if ($errors->any())
-            <div class="alert alert-danger">
-                <ul>
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif
-        <a href="{{ route('pelanggan.index') }}" class="btn btn-success">Kembali</a>
-        <form action="{{ route('pelanggan.store') }}" method="POST">
-            @csrf
-            <div class="form-group">
-                <label for="nama">Nama</label>
-                <input type="text" class="form-control" id="nama" name="nama" required>
-            </div>
-            <div class="form-group">
-                <label for="alamat">Alamat</label>
-                <input type="text" class="form-control" id="alamat" name="alamat" required>
-            </div>
-            <div class="form-group">
-                <label for="no_telp">Nomor Telepon</label>
-                <input type="text" class="form-control" id="no_telp" name="no_telp" required>
-            </div>
-            <button type="submit" class="btn btn-primary">Simpan</button>
-        </form>
+<div class="container py-4">
+    <div class="row align-items-center g-3 mb-4">
+        <div class="col-md-6 text-center text-md-start">
+            <h3 class="text-dark m-0 d-flex align-items-center justify-content-center justify-content-md-start gap-2">
+                Tambah Pelanggan
+            </h3>
+            <p class="text-muted small mb-0">Daftarkan data pelanggan atau member baru ke dalam sistem</p>
+        </div>
+        <div class="col-md-6 text-center text-md-end">
+            <a href="{{ route('pelanggan.index') }}" class="btn btn-light text-primary btn-sm px-2.5 rounded-2 border border-primary-subtle shadow-sm">
+                Kembali
+            </a>
+        </div>
     </div>
+    @if ($errors->any())
+        <div class="alert alert-danger bg-danger-subtle border-0 shadow-sm rounded-3 p-3 mb-4" role="alert">
+            <ul class="small text-secondary mb-0 ps-3">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white">
+        <div class="card-body p-4">
+            <form action="{{ route('pelanggan.store') }}" method="POST">
+                @csrf
+                <div class="mb-3">
+                    <label for="nama" class="form-label text-secondary small fw-bold text-uppercase" style="font-size: 11px; letter-spacing: 0.5px;">Nama Lengkap</label>
+                    <input type="text" class="form-control border-light-subtle text-muted small py-2 rounded-3 bg-light" id="nama" name="nama" required placeholder="Masukkan nama pelanggan">
+                </div>
+                <div class="mb-3">
+                    <label for="alamat" class="form-label text-secondary small fw-bold text-uppercase" style="font-size: 11px; letter-spacing: 0.5px;">Alamat Rumah</label>
+                    <input type="text" class="form-control border-light-subtle text-muted small py-2 rounded-3 bg-light" id="alamat" name="alamat" required placeholder="Masukkan alamat lengkap">
+                </div>
+                <div class="mb-4">
+                    <label for="no_telp" class="form-label text-secondary small fw-bold text-uppercase" style="font-size: 11px; letter-spacing: 0.5px;">Nomor Telepon</label>
+                    <input type="text" class="form-control border-light-subtle text-muted small py-2 rounded-3 bg-light" id="no_telp" name="no_telp" required placeholder="Contoh: 08123456789">
+                </div>
+                <button type="submit" class="btn btn-primary px-4 py-2 rounded-3 shadow-sm border-0">
+                    Simpan
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
 @endsection

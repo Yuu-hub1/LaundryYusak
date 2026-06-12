@@ -38,7 +38,7 @@ class PelangganController extends Controller
         Pelanggan::create($request->all());
 
         return redirect()->route('pelanggan.index')
-                         ->with('success', 'Pelanggan created successfully.');
+                         ->with('success', 'Pelanggan berhasil ditambahkan');
     }
 
     /**

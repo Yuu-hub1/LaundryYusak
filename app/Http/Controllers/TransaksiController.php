@@ -13,7 +13,7 @@ class TransaksiController extends Controller
      */
     public function index()
     {
-        $transaksis = Transaksi::with('pelanggan')->get();
+        $transaksis = Transaksi::with('pelanggan', 'user')->get();
         return view('transaksi.index', compact('transaksis'));
     }
 
@@ -38,7 +38,10 @@ class TransaksiController extends Controller
             'status_bayar' => 'required',
         ]);
 
-        Transaksi::create($request->all());
+        $data = $request->all();
+        $data['user_id'] = session('id_user');
+
+        Transaksi::create($data);
 
         return redirect()->route('transaksi.index')->with('success', 'Transaksi berhasil ditambahkan.');
     }

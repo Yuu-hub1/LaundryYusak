@@ -12,6 +12,10 @@ class Transaksi extends Model
     {
         return $this->belongsTo(Pelanggan::class, 'pelanggan_id');
     }
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
     public function detailTransaksis()
     {
         return $this->hasMany(DetailTransaksi::class, 'transaksi_id');
